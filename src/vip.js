@@ -121,6 +121,10 @@ async function resolveSession(ctx, embedUrl) {
   const confM = /window\.CONFIG\s*=\s*(\{[\s\S]*?\});/.exec(phtml);
   if (!confM) throw new Error('vip CONFIG missing');
   const conf = JSON.parse(unescapeJson(confM[1]));
+  if (!conf.apiToken) {
+    const idx = phtml.indexOf('apiToken');
+    console.log('[vip] empty apiToken; phtml len', phtml.length, 'snippet:', idx >= 0 ? phtml.slice(Math.max(0, idx - 80), idx + 160) : 'no apiToken key');
+  }
 
   const apiText = await text(conf.api + '&api_token=' + encodeURIComponent(conf.apiToken), {
     headers: { ...H, Referer: playerUrl, Accept: 'application/json' },
