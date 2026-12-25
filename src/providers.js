@@ -31,7 +31,10 @@ async function resolveStreams(params) {
 
   const enginePromise = race(engine.getServers(params), 3000).catch(() => null);
   const extractorPromises = extractors.map(async ex => {
-    const out = await race(ex.resolve(undefined, ctx), config.TIMEOUT.extractor).catch(() => []);
+    const out = await race(ex.resolve(undefined, ctx), config.TIMEOUT.extractor).catch(err => {
+      console.error('[extractor]', ex.key, (err && err.message) || String(err));
+      return [];
+    });
     return { key: ex.key, priority: ex.priority, streams: Array.isArray(out) ? out : [] };
   });
 
