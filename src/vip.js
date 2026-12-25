@@ -122,7 +122,8 @@ async function resolveSession(ctx, embedUrl) {
   if (!confM) throw new Error('vip CONFIG missing');
   const conf = JSON.parse(unescapeJson(confM[1]));
 
-  const apiText = await text(conf.api + '&api_token=' + encodeURIComponent(conf.apiToken), {
+  const apiBase = conf.api || (conf.metaApi + '&stream_urls');
+  const apiText = await text(apiBase + '&api_token=' + encodeURIComponent(conf.apiToken), {
     headers: { ...H, Referer: playerUrl, Accept: 'application/json' },
     timeout: config.TIMEOUT.extractor,
   });
