@@ -1,0 +1,5 @@
+node_modules/
+.moviebox.json
+.commandcode/
+.env
+*.log

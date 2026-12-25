@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: owflix
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node src/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
