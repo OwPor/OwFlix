@@ -58,6 +58,13 @@ async function resolveStreams(params) {
   streams.sort((a, b) => a._rank - b._rank || qualityScore(b) - qualityScore(a));
   for (const s of streams) delete s._rank;
 
+  const hasRecommended = streams.some(s => /⭐/.test(s.name || '') || /^Recommended/.test(s.title || ''));
+  if (!hasRecommended && streams.length) {
+    const top = streams[0];
+    top.name = (top.name || '') + ' ⭐';
+    top.title = 'Recommended · ' + (top.title || top.name || '');
+  }
+
   let donor = null;
   for (const s of streams) {
     if (Array.isArray(s.subtitles) && s.subtitles.length && (!donor || s.subtitles.length > donor.subtitles.length)) donor = s;
