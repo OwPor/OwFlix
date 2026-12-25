@@ -157,7 +157,7 @@ app.get('/', (req, res) => {
 app.use(getRouter(addonInterface));
 
 const server = app.listen(config.PORT, '0.0.0.0', () => {
-  console.log('FlixNetwork private addon: http://127.0.0.1:' + config.PORT + '/manifest.json');
+  console.log('OwFlix addon: http://127.0.0.1:' + config.PORT + '/manifest.json');
   network.getDirectory().catch(() => {});
 });
 
