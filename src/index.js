@@ -157,7 +157,8 @@ app.get('/', (req, res) => {
 app.use(getRouter(addonInterface));
 
 const server = app.listen(config.PORT, '0.0.0.0', () => {
-  console.log('OwFlix addon: http://127.0.0.1:' + config.PORT + '/manifest.json');
+  const publicUrl = process.env.RENDER_EXTERNAL_URL || ('http://127.0.0.1:' + config.PORT);
+  console.log('OwFlix addon: ' + publicUrl + '/manifest.json');
   network.getDirectory().catch(() => {});
 });
 
